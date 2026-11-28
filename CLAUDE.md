@@ -31,7 +31,7 @@ CI runs `npm ci` (which checks the design-system tarball against the lockfile) a
 
 ## Structure
 
-- `index.html` holds the real content and its Tailwind utilities, so the page works without JavaScript. `src/site.css` imports Tailwind, Felt's theme and `components.css` (for the shared header). `src/main.js` mounts the header and keeps the old anchors working. The unstyled `project`, `project-main`, `project-action` and `project-parts` classes are hooks for the design system's `check-index.mjs`; keep them.
+- `index.html` holds the real content and its Tailwind utilities, so the page works without JavaScript. `src/site.css` imports Tailwind and Felt's theme, and nothing else: the shared header that `site.js` mounts draws with utilities from `tailwind.css`, and the body's felt is the `fibre` utility on `<body>`. `src/main.js` mounts the header and keeps the old anchors working. The unstyled `project`, `project-main`, `project-action` and `project-parts` classes are hooks for the design system's `check-index.mjs`; keep them.
 - The design system comes from the committed release tarball. Never edit it; upgrade through that repository's central `npm run rollout`. `vite.config.js` inlines `prepaint.js` with the shared plugin and ships the font licence.
 
 ## Rules
